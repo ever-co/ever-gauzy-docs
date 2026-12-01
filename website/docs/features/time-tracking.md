@@ -151,6 +151,8 @@ Activity is calculated from keyboard and mouse events:
 
 ## Related Pages
 
+- [Time Tracking Quickstart](/tutorials/time-tracking-quickstart) — step-by-step tutorial for your first tracked hour
+- [Time Tracking Troubleshooting](/troubleshooting/time-tracking-issues) — fixes for timer, sync and screenshot problems
 - [Timesheets](/features/timesheets) — timesheet approval
 - [Activity Tracking](/features/activity-tracking) — screenshots and activities
 - [Time Tracking Endpoints](/api/time-tracking-endpoints) — API reference
