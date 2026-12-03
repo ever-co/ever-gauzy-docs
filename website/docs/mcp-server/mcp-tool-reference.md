@@ -99,7 +99,7 @@ Tools accept JSON parameters:
 
 ## Related Pages
 
-- [Ever Gauzy MCP Server](/mcp-server/mcp-server) — full guide, including tool
+- [Ever Gauzy MCP Server](./mcp-server.md) — full guide, including tool
   categories and discovery (list every available tool with `tools/list`)
 - [MCP Overview](/mcp-server/mcp-overview) — overview and auth
 - [MCP Configuration](/mcp-server/mcp-configuration) — client setup

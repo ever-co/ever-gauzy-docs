@@ -79,7 +79,7 @@ MCP_REST_PATH=/mcp/rest
 
 ## Related Pages
 
-- [Ever Gauzy MCP Server](/mcp-server/mcp-server) — full guide: connecting,
+- [Ever Gauzy MCP Server](./mcp-server.md) — full guide: connecting,
   OAuth 2.0 and troubleshooting
 - [MCP Overview](/mcp-server/mcp-overview) — features and capabilities
 - [MCP Tool Reference](/mcp-server/mcp-tool-reference) — complete tool list
