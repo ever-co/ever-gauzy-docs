@@ -20,12 +20,28 @@ Create, send, and manage invoices and estimates with support for multiple curren
 ## Invoice Lifecycle
 
 ```
-DRAFT → SENT → VIEWED → ACCEPTED → PAID
-  │       │                          ↑
-  │       └── OVERDUE ───────────────┘ (partial payment)
-  │
-  └── VOID (cancelled)
+DRAFT → SENT → VIEWED
+          │       │
+          └───────┴──→ PARTIALLY_PAID, FULLY_PAID or OVERPAID
+                       (set from the amount paid against the total)
+
+Any status → VOID (cancelled)
 ```
+
+| Status           | Meaning                                     |
+| ---------------- | ------------------------------------------- |
+| `DRAFT`          | Created, not sent yet                       |
+| `SENT`           | Sent to the client                          |
+| `VIEWED`         | The client opened the invoice's shared link |
+| `PARTIALLY_PAID` | Payments cover part of the total            |
+| `FULLY_PAID`     | Payments cover the total                    |
+| `OVERPAID`       | Payments exceed the total                   |
+| `VOID`           | Cancelled                                   |
+
+A payment can arrive before the client opens the link, so an invoice can go
+from `SENT` straight to a paid status, and one payment of the full amount goes
+straight to `FULLY_PAID`. When payments are deleted until nothing is paid, a
+paid invoice goes back to `VIEWED`.
 
 ## Invoice Items
 
@@ -60,6 +76,9 @@ Estimates use the same system with `isEstimate: true`:
 - Convert approved estimates into invoices
 - Track estimate acceptance rates
 
+Estimates have statuses of their own: `DRAFT`, `SENT`, `VIEWED`, `ACCEPTED`,
+`REJECTED` and `VOID`.
+
 ## Permissions
 
 | Action                | Permission       |
@@ -71,6 +90,11 @@ Estimates use the same system with `isEstimate: true`:
 
 ## Related Pages
 
-- [Invoice Endpoints](/api/invoice-endpoints) — API reference
+- [Invoice Creation Tutorial](/tutorials/invoice-creation-tutorial) —
+  step-by-step walkthrough
+- [Invoice Endpoints](/api/invoice-endpoints) — invoice API reference
+- [Estimate Endpoints](/api/estimate-endpoints) — estimate API reference
+- [Accounting Templates](/features/accounting-templates) — invoice and estimate
+  layouts
 - [Payments](/features/payments) — payment recording
 - [ERP Overview](/features/erp-overview) — ERP module overview
