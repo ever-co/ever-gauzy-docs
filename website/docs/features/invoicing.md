@@ -20,8 +20,10 @@ Create, send, and manage invoices and estimates with support for multiple curren
 ## Invoice Lifecycle
 
 ```
-DRAFT → SENT → VIEWED → PARTIALLY_PAID → FULLY_PAID
-                                       ↘ OVERPAID
+DRAFT → SENT → VIEWED
+          │       │
+          └───────┴──→ PARTIALLY_PAID, FULLY_PAID or OVERPAID
+                       (set from the amount paid against the total)
 
 Any status → VOID (cancelled)
 ```
@@ -37,7 +39,9 @@ Any status → VOID (cancelled)
 | `VOID`           | Cancelled                                   |
 
 A payment can arrive before the client opens the link, so an invoice can go
-from `SENT` straight to a paid status.
+from `SENT` straight to a paid status, and one payment of the full amount goes
+straight to `FULLY_PAID`. When payments are deleted until nothing is paid, a
+paid invoice goes back to `VIEWED`.
 
 ## Invoice Items
 
