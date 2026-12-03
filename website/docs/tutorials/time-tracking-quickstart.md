@@ -69,4 +69,5 @@ Start tracking time in under 5 minutes.
 - [Invoice Creation Tutorial](/tutorials/invoice-creation-tutorial)
 - [Time Tracking Feature](/features/time-tracking)
 - [Activity Tracking](/features/activity-tracking-deep-dive)
-- [Time Tracking Troubleshooting](/troubleshooting/time-tracking-issues) — if the timer won't start or time isn't syncing
+- [Time Tracking Troubleshooting](/troubleshooting/time-tracking-issues) — if
+  the timer won't start or time isn't syncing
