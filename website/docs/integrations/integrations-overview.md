@@ -24,21 +24,21 @@ automation, and AI. Each integration is a plugin in the Ever Gauzy repository (`
 
 ### Time tracking and freelance marketplaces
 
-| Integration  | What it connects                                                 | Sync Direction | Guide                                                      |
-| ------------ | ---------------------------------------------------------------- | :------------: | ---------------------------------------------------------- |
-| **Upwork**   | Contracts, work diary (time and screenshots), earnings, expenses |     Import     | [Upwork Integration](/integrations/upwork-integration)     |
-| **HubStaff** | Projects, tasks, time logs, activity, screenshots                |     Import     | [HubStaff Integration](/integrations/hubstaff-integration) |
-| **WakaTime** | Coding activity (heartbeats) sent by WakaTime editor plugins     |    Inbound     | [Wakatime Integration](/integrations/wakatime-integration) |
+| Integration  | What it connects                                                                             | Sync Direction | Guide                                                      |
+| ------------ | -------------------------------------------------------------------------------------------- | :------------: | ---------------------------------------------------------- |
+| **Upwork**   | Contracts, work diary (time and screenshots), earnings, expenses                             |     Import     | [Upwork Integration](/integrations/upwork-integration)     |
+| **HubStaff** | Projects, tasks, time logs, activity, screenshots                                            |     Import     | [HubStaff Integration](/integrations/hubstaff-integration) |
+| **WakaTime** | Coding activity (heartbeats) from WakaTime editor plugins, received by the Gauzy Desktop app |    Inbound     | [Wakatime Integration](/integrations/wakatime-integration) |
 
 ### Automation and AI
 
-| Integration      | What it connects                                                                    |   Sync Direction   | Guide                                                      |
-| ---------------- | ----------------------------------------------------------------------------------- | :----------------: | ---------------------------------------------------------- |
-| **Zapier**       | Triggers on Gauzy events (webhooks) and actions on Gauzy data                       |   Bi-directional   | [Zapier Integration](/integrations/zapier-integration)     |
-| **Make.com**     | Timer events (started, stopped, status changed) sent to a Make webhook              |    Gauzy → Make    | [Make Plugin](/plugins-built-in/make-plugin)               |
-| **Activepieces** | Connections and MCP servers managed from Gauzy; the Gauzy piece calls Gauzy (OAuth) |   Bi-directional   | [Activepieces Integration](/integrations/activepieces)     |
-| **Sim**          | Sim Studio AI workflows, run on demand or on Gauzy events                           |    Gauzy → Sim     | [Sim Plugin](/plugins-built-in/sim-plugin)                 |
-| **Gauzy AI**     | Job matching and employee performance analysis                                      | Gauzy ↔ AI service | [Gauzy AI Integration](/integrations/gauzy-ai-integration) |
+| Integration      | What it connects                                                                                                     |   Sync Direction   | Guide                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------- | :----------------: | ---------------------------------------------------------- |
+| **Zapier**       | Timer started/stopped triggers (webhooks); Zapier actions call the Gauzy API (OAuth)                                 |   Bi-directional   | [Zapier Integration](/integrations/zapier-integration)     |
+| **Make.com**     | Make organizations, teams, connections and scenarios managed from Gauzy (OAuth); timer events sent to a Make webhook |    Gauzy → Make    | [Make Plugin](/plugins-built-in/make-plugin)               |
+| **Activepieces** | Connections and MCP servers managed from Gauzy; the Gauzy piece calls Gauzy (OAuth)                                  |   Bi-directional   | [Activepieces Integration](/integrations/activepieces)     |
+| **Sim**          | Sim Studio AI workflows, run on demand or on Gauzy events                                                            |    Gauzy → Sim     | [Sim Plugin](/plugins-built-in/sim-plugin)                 |
+| **Gauzy AI**     | Job matching and employee performance analysis                                                                       | Gauzy ↔ AI service | [Gauzy AI Integration](/integrations/gauzy-ai-integration) |
 
 ### Ever apps
 
@@ -49,14 +49,14 @@ automation, and AI. Each integration is a plugin in the Ever Gauzy repository (`
 
 ## Which integration do I need?
 
-| I want to…                                                     | Start with                                                                                                                     |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Keep tasks in step with a code host or issue tracker           | [GitHub](/integrations/github-integration), [Jira](/integrations/jira-integration), Linear, Asana or Trello                    |
-| Bring freelance or tracked hours into timesheets               | [Upwork](/integrations/upwork-integration) or [HubStaff](/integrations/hubstaff-integration)                                   |
-| Track coding time from my editor                               | [WakaTime](/integrations/wakatime-integration)                                                                                 |
-| Send Gauzy events to another tool                              | [Zapier](/integrations/zapier-integration), [Make.com](/plugins-built-in/make-plugin) or [Webhooks](/integrations/webhooks)    |
-| Act on Gauzy data from automation flows, or manage MCP servers | [Zapier](/integrations/zapier-integration) or [Activepieces](/integrations/activepieces)                                       |
-| Connect a system that none of the guides cover                 | [Custom Integrations](/integrations/custom-integrations), [Webhooks](/integrations/webhooks) and the [REST API](/api/rest-api) |
+| I want to…                                                     | Start with                                                                                                                                       |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Keep tasks in step with a code host or issue tracker           | [GitHub](/integrations/github-integration), [Jira](/integrations/jira-integration), Linear, Asana or Trello                                      |
+| Bring freelance or tracked hours into timesheets               | [Upwork](/integrations/upwork-integration) or [HubStaff](/integrations/hubstaff-integration)                                                     |
+| Track coding time from my editor (with Gauzy Desktop)          | [WakaTime](/integrations/wakatime-integration)                                                                                                   |
+| Send Gauzy events to another tool                              | [Webhooks](/integrations/webhooks), or [Zapier](/integrations/zapier-integration) and [Make.com](/plugins-built-in/make-plugin) for timer events |
+| Act on Gauzy data from automation flows, or manage MCP servers | [Zapier](/integrations/zapier-integration) or [Activepieces](/integrations/activepieces)                                                         |
+| Connect a system that none of the guides cover                 | [Custom Integrations](/integrations/custom-integrations), [Webhooks](/integrations/webhooks) and the [REST API](/api/rest-api)                   |
 
 ## Integration Architecture
 
@@ -97,8 +97,8 @@ Each connected integration (`IntegrationTenant`) stores:
 
 ## Configuration
 
-Server environment variables for the integrations that need them (from the Ever Gauzy `.env.sample`, which lists every
-variable with its default):
+Environment variables for the integrations that have a guide on this site, as named in the Ever Gauzy `.env.sample`.
+That file lists every variable with its default, including the sections for Zapier, Make.com, Sim and Ever Works.
 
 ```bash
 # GitHub (GitHub App)
@@ -106,7 +106,7 @@ GAUZY_GITHUB_CLIENT_ID=your-github-app-client-id
 GAUZY_GITHUB_CLIENT_SECRET=your-github-app-client-secret
 GAUZY_GITHUB_APP_ID=your-github-app-id
 GAUZY_GITHUB_APP_NAME=your-github-app-name
-GAUZY_GITHUB_APP_PRIVATE_KEY=your-github-app-private-key
+GAUZY_GITHUB_APP_PRIVATE_KEY=base64-encoded-private-key
 GAUZY_GITHUB_WEBHOOK_SECRET=webhook-secret
 GAUZY_GITHUB_REDIRECT_URL=https://api.yourdomain.com/api/integration/github/callback
 
@@ -126,7 +126,8 @@ JIRA_CLIENT_ID=your-atlassian-oauth-client-id
 JIRA_CLIENT_SECRET=your-atlassian-oauth-client-secret
 JIRA_REDIRECT_URL=https://api.yourdomain.com/api/integration/jira/callback
 
-# Linear, Asana and Trello are off unless LINEAR_ENABLED, ASANA_ENABLED or TRELLO_ENABLED is true
+# Linear, Asana, Trello and Ever Works are off unless LINEAR_ENABLED, ASANA_ENABLED,
+# TRELLO_ENABLED or EVER_WORKS_ENABLED is true
 
 # Activepieces
 ACTIVEPIECES_BASE_URL=https://cloud.activepieces.com

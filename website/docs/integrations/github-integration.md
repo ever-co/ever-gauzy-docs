@@ -46,8 +46,8 @@ GAUZY_GITHUB_APP_ID=123456
 GAUZY_GITHUB_APP_NAME=ever-gauzy-dev
 GAUZY_GITHUB_APP_PRIVATE_KEY=base64-encoded-private-key
 GAUZY_GITHUB_WEBHOOK_SECRET=your-webhook-secret
-GAUZY_GITHUB_CALLBACK_URL=https://api.yourdomain.com/api/integration/github/callback
-GAUZY_GITHUB_POST_INSTALL_URL=https://app.yourdomain.com/pages/integrations/github/setup
+GAUZY_GITHUB_REDIRECT_URL=https://api.yourdomain.com/api/integration/github/callback
+GAUZY_GITHUB_POST_INSTALL_URL=https://app.yourdomain.com/#/pages/integrations/github/setup/installation
 ```
 
 ## Webhook Events
