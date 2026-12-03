@@ -67,10 +67,10 @@ MCP_REST_PATH=/mcp/rest
   "mcpServers": {
     "ever-gauzy": {
       "command": "npx",
-      "args": ["-y", "@ever-co/gauzy-mcp-server"],
+      "args": ["-y", "@gauzy/mcp-server"],
       "env": {
         "API_BASE_URL": "http://localhost:3000",
-        "AUTH_TOKEN": "your-token"
+        "GAUZY_API_TOKEN": "gzp_your-personal-api-token"
       }
     }
   }
