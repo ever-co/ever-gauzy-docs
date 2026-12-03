@@ -60,7 +60,8 @@ Start tracking time in under 5 minutes.
 
 ## Tips
 
-- Use keyboard shortcut `Ctrl+Shift+T` to start/stop timer
+- In the web app, press `S` to start the timer and `O` to stop it (Quick
+  Actions: `Ctrl+Q` lists them, and each shortcut can be changed)
 - Descriptions help with billing and reporting
 - Set reminders to start tracking when you begin work
 
