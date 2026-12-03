@@ -40,9 +40,11 @@ CRM Platform
 
 - [Contacts Management](/features/contacts-management) — managing contacts
 - [Sales Pipelines](/features/sales-pipelines) — pipeline management
-- [Sales Pipeline Deep Dive](/features/pipeline-deep-dive) — stages and deals in detail
+- [Sales Pipeline Deep Dive](/features/pipeline-deep-dive) — stages and deals in
+  detail
 - [Proposals Management](/features/proposals-management) — client proposals
-- [Tutorial: CRM & Contacts](/tutorials/crm-contacts-tutorial) — step-by-step walkthrough
+- [Tutorial: CRM & Contacts](/tutorials/crm-contacts-tutorial) — step-by-step
+  walkthrough
 
 ### API reference
 
